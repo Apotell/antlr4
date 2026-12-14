@@ -48,7 +48,9 @@ Ref<const PredictionContext> PredictionContextCache::get(
 }
 
 void PredictionContextCache::clear() {
-  _data.clear();
+  // Swap rather than clear(): std::unordered_set::clear() keeps its bucket array, which for a
+  // long-lived cache holds millions of buckets.
+  decltype(_data)().swap(_data);
 }
 
 size_t PredictionContextCache::PredictionContextHasher::operator()(
