@@ -47,6 +47,12 @@ namespace atn {
 
     Ref<const PredictionContext> get(const Ref<const PredictionContext> &value) const;
 
+    /// Drops every cached context. The cache is shared by every recognizer of a grammar and is never
+    /// pruned, so it grows for the life of the process; clearDFA() leaves it as it is. Clearing it
+    /// with the DFA releases the memory both hold. Not synchronized: call only while no recognizer
+    /// of the grammar is in use. Later predictions fill it again.
+    void clear();
+
   private:
     struct ANTLR4CPP_PUBLIC PredictionContextHasher final {
       size_t operator()(const Ref<const PredictionContext> &predictionContext) const;

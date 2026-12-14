@@ -47,6 +47,10 @@ Ref<const PredictionContext> PredictionContextCache::get(
   return *iterator;
 }
 
+void PredictionContextCache::clear() {
+  _data.clear();
+}
+
 size_t PredictionContextCache::PredictionContextHasher::operator()(
     const Ref<const PredictionContext> &predictionContext) const {
   return predictionContext->hashCode();
